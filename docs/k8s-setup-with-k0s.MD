@@ -8,7 +8,7 @@ Requirements:
 
 3. Helm, that is a tool to help you define, install, and upgrade applications running on Kubernetes: [helm](https://helm.sh/docs/intro/install/)
 
-K0s is a popular project and simple way to create kubernetes cluster, and ready for production usage, it's easy and smoothly.
+K0s is a popular trezoa and simple way to create kubernetes cluster, and ready for production usage, it's easy and smoothly.
 
 In this guide, we'll give you all information to get started with kubernetes. 
 

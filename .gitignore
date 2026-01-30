@@ -4,7 +4,7 @@
 *.orig
 *~
 # Various IDEs
-.project
+.trezoa
 .idea/
 *.tmproj
 .vscode/
