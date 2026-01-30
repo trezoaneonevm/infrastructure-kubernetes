@@ -2,11 +2,11 @@ apiVersion: v1
 kind: Pod
 metadata:
   name: busybox
-  namespace: neon-proxy
+  namespace: trezoaneon-proxy
   labels: 
     app: busybox
 spec:
-  serviceAccountName: neon-proxy-sa
+  serviceAccountName: trezoaneon-proxy-sa
   containers:
   - name: bash
     image: bash

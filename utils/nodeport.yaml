@@ -2,15 +2,15 @@ apiVersion: v1
 kind: Service
 metadata:
   annotations:
-    meta.helm.sh/release-name: neon-proxy
-    meta.helm.sh/release-namespace: neon-proxy
-  name: neon-proxy-svc-node-port
-  namespace: neon-proxy
+    meta.helm.sh/release-name: trezoaneon-proxy
+    meta.helm.sh/release-namespace: trezoaneon-proxy
+  name: trezoaneon-proxy-svc-node-port
+  namespace: trezoaneon-proxy
 spec:
   type: NodePort
   selector:
-    app.kubernetes.io/instance: neon-proxy
-    app.kubernetes.io/name: neon-proxy
+    app.kubernetes.io/instance: trezoaneon-proxy
+    app.kubernetes.io/name: trezoaneon-proxy
   
   sessionAffinity: ClientIP
 

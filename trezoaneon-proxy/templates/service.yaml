@@ -4,7 +4,7 @@ metadata:
   namespace: {{ .Release.Namespace }}
   name:  {{ .Values.service.name }}
   labels:
-    {{- include "neon-proxy.labels" . | nindent 4 }}
+    {{- include "trezoaneon-proxy.labels" . | nindent 4 }}
   annotations:
     cloud.google.com/neg: '{"ingress": true}'    
 spec:
@@ -28,7 +28,7 @@ spec:
     {{- end }}
   {{- end }}      
   selector:
-    application-pod: neon-proxy
+    application-pod: trezoaneon-proxy
 
 ---
 apiVersion: v1
@@ -37,7 +37,7 @@ metadata:
   namespace: {{ .Values.namespace }}
   name: {{ .Values.indexer.service.name }}
   labels:
-    {{- include "neon-proxy.labels" . | nindent 4 }}
+    {{- include "trezoaneon-proxy.labels" . | nindent 4 }}
 spec:
   type: {{ .Values.indexer.service.type }}
   sessionAffinity: {{ .Values.indexer.service.sessionAffinity }}
@@ -48,6 +48,6 @@ spec:
       protocol: {{ .Values.indexer.service.protocol }}
       name: {{ .Values.indexer.service.name }}
   selector:
-    application-pod: neon-proxy-indexer  
-    {{- include "neon-proxy.selectorLabels" . | nindent 4 }}
+    application-pod: trezoaneon-proxy-indexer  
+    {{- include "trezoaneon-proxy.selectorLabels" . | nindent 4 }}
 

@@ -87,7 +87,7 @@ INDEXER_ENV=$(grep -Po 'IDX_\K.*' $VAR_FILE)
 [ $MONITORING_NAMESPACE ] || MONITORING_NAMESPACE=$NAMESPACE
 
 [ ! $DESTROY ] || {
-  read -p "Uninstall neon-proxy? [yes/no]: " -n 4 -r
+  read -p "Uninstall trezoaneon-proxy? [yes/no]: " -n 4 -r
   [[ $REPLY != "yes" ]] || { 
     kubectl delete -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
     kubectl delete ns $NAMESPACE
@@ -209,7 +209,7 @@ echo -e "You can run this script with -h option\n
     Keys directory: ${KEY_DIR} -- (found ${#OPERATOR_KEYS[@]} keys)
     Proxy replicas: $PROXY_COUNT
     Keys per proxy: $KEYS_PER_PROXY
-        Solana URL: $SOLANA_URL
+        Trezoa URL: $SOLANA_URL
 
  ------------- Modules -------------
   POSTGRES_ENABLED=$POSTGRES_ENABLED
@@ -333,7 +333,7 @@ kubectl -n ${VAULT_NAMESPACE} exec vault-0 -- /bin/sh -c "vault login $VAULT_ROO
 [[ ! $FIRST_RUN ]] || {
   echo "Setup vault"
   kubectl -n ${VAULT_NAMESPACE} exec vault-0 -- /bin/sh -c "export NAMESPACE=$NAMESPACE && `cat vault/vault.sh`" 1>/dev/null
-  kubectl -n ${VAULT_NAMESPACE} exec vault-0 -- /bin/sh -c "vault write auth/kubernetes/role/${NAMESPACE} bound_service_account_names=neon-proxy-sa bound_service_account_namespaces=${NAMESPACE} policies=neon-proxy ttl=24h" 1>/dev/null
+  kubectl -n ${VAULT_NAMESPACE} exec vault-0 -- /bin/sh -c "vault write auth/kubernetes/role/${NAMESPACE} bound_service_account_names=trezoaneon-proxy-sa bound_service_account_namespaces=${NAMESPACE} policies=trezoaneon-proxy ttl=24h" 1>/dev/null
 }
 
 if [[ $PRX_ENABLE_SEND_TX_API == "YES" ]]
@@ -342,23 +342,23 @@ then
   id=0
   for((i=0; i < ${#OPERATOR_KEYS[@]}; i+=$KEYS_PER_PROXY))
   do
-    echo "Add keys for neon-proxy-${id}"
+    echo "Add keys for trezoaneon-proxy-${id}"
     part=( "${OPERATOR_KEYS[@]:i:KEYS_PER_PROXY}" )
-    [ $id != 0 ] || kubectl -n ${VAULT_NAMESPACE} exec vault-0 -- /bin/sh -c "vault kv put neon-proxy/proxy neon-proxy-${id}=\"${part[*]}\"" 1>/dev/null
-    kubectl -n ${VAULT_NAMESPACE} exec vault-0 -- /bin/sh -c "vault kv patch neon-proxy/proxy neon-proxy-${id}=\"${part[*]}\"" 1>/dev/null
+    [ $id != 0 ] || kubectl -n ${VAULT_NAMESPACE} exec vault-0 -- /bin/sh -c "vault kv put trezoaneon-proxy/proxy trezoaneon-proxy-${id}=\"${part[*]}\"" 1>/dev/null
+    kubectl -n ${VAULT_NAMESPACE} exec vault-0 -- /bin/sh -c "vault kv patch trezoaneon-proxy/proxy trezoaneon-proxy-${id}=\"${part[*]}\"" 1>/dev/null
     id=$((id+1))
   done
 fi
 
 echo "Setup proxy env variables"
-kubectl -n ${VAULT_NAMESPACE} exec vault-0 -- /bin/sh -c "echo '$PROXY_ENV' | xargs vault kv put neon-proxy/proxy_env" 1>/dev/null
+kubectl -n ${VAULT_NAMESPACE} exec vault-0 -- /bin/sh -c "echo '$PROXY_ENV' | xargs vault kv put trezoaneon-proxy/proxy_env" 1>/dev/null
 echo "Setup indexer env variables"
-kubectl -n ${VAULT_NAMESPACE} exec vault-0 -- /bin/sh -c "echo '$INDEXER_ENV' | xargs vault kv put neon-proxy/indexer_env" 1>/dev/null
+kubectl -n ${VAULT_NAMESPACE} exec vault-0 -- /bin/sh -c "echo '$INDEXER_ENV' | xargs vault kv put trezoaneon-proxy/indexer_env" 1>/dev/null
 
 ## 3. Proxy
 #[[ $NEON_PROXY_ENABLED != "true" ]] || {
-#  echo "Installing neon-proxy..."
-#  helm upgrade --install --atomic neon-proxy neon-proxy/ \
+#  echo "Installing trezoaneon-proxy..."
+#  helm upgrade --install --atomic trezoaneon-proxy trezoaneon-proxy/ \
 #    --namespace=$NAMESPACE \
 #    --force \
 #    --history-max 3 \
@@ -380,8 +380,8 @@ kubectl -n ${VAULT_NAMESPACE} exec vault-0 -- /bin/sh -c "echo '$INDEXER_ENV' | 
 
 ## 3. Proxy
 [[ $NEON_PROXY_ENABLED != "true" ]] || {
-  echo "Installing neon-proxy..."
-  helm upgrade --install --atomic neon-proxy neon-proxy/ \
+  echo "Installing trezoaneon-proxy..."
+  helm upgrade --install --atomic trezoaneon-proxy trezoaneon-proxy/ \
     --namespace=$NAMESPACE \
     --force \
     --history-max 3 \
@@ -405,7 +405,7 @@ kubectl -n ${VAULT_NAMESPACE} exec vault-0 -- /bin/sh -c "echo '$INDEXER_ENV' | 
 
 
 
-    kubectl -n ${NAMESPACE} wait --for=condition=ready pod neon-proxy-0 --timeout=1m || { 
+    kubectl -n ${NAMESPACE} wait --for=condition=ready pod trezoaneon-proxy-0 --timeout=1m || { 
       echo "ERROR: Proxy installation failed"
       exit 1
     }
@@ -467,9 +467,9 @@ kubectl -n ${VAULT_NAMESPACE} exec vault-0 -- /bin/sh -c "echo '$INDEXER_ENV' | 
     kubectl apply -f tracer/0-proxy-service.yaml
     kubectl apply -f tracer/0-tracer-db-deployment.yaml
     kubectl apply -f tracer/0-tracer-db-service.yaml
-    kubectl apply -f tracer/1-neon-tracer-service.yaml
-    kubectl apply -f tracer/2-neon-rpc-deployment.yaml
-    kubectl apply -f tracer/2-neon-rpc-service.yaml
+    kubectl apply -f tracer/1-trezoaneon-tracer-service.yaml
+    kubectl apply -f tracer/2-trezoaneon-rpc-deployment.yaml
+    kubectl apply -f tracer/2-trezoaneon-rpc-service.yaml
 
     ###CREATING CRON TO CHECK VERSION AND UPGRADE/ROLLOUT
-    #kubectl apply -f neon-proxy/update/cron.yaml
+    #kubectl apply -f trezoaneon-proxy/update/cron.yaml

@@ -29,15 +29,15 @@ spec:
             - ./run-gas-tank.sh
           env:
             - name: POSTGRES_DB
-              value: neon-db
+              value: trezoaneon-db
             - name: POSTGRES_HOST
               value: postgres
             - name: POSTGRES_PASSWORD
-              value: neon-proxy-pass
+              value: trezoaneon-proxy-pass
             - name: POSTGRES_USER
-              value: neon-proxy
+              value: trezoaneon-proxy
             - name: SOLANA_URL
-              value: http://solana:8899
+              value: http://trezoa:8899
             - name: START_SLOT
               value: CONTINUE
           image: neonlabsorg/proxy:${REVISION}

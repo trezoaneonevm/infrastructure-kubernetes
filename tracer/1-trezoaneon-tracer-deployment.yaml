@@ -6,14 +6,14 @@ metadata:
     kompose.version: 1.27.0 (HEAD)
   creationTimestamp: null
   labels:
-    io.kompose.service: neon-tracer
-  name: neon-tracer
-  namespace: neon-proxy
+    io.kompose.service: trezoaneon-tracer
+  name: trezoaneon-tracer
+  namespace: trezoaneon-proxy
 spec:
   replicas: 1
   selector:
     matchLabels:
-      io.kompose.service: neon-tracer
+      io.kompose.service: trezoaneon-tracer
   strategy: {}
   template:
     metadata:
@@ -22,7 +22,7 @@ spec:
         kompose.version: 1.27.0 (HEAD)
       creationTimestamp: null
       labels:
-        io.kompose.service: neon-tracer
+        io.kompose.service: trezoaneon-tracer
     spec:
       containers:
         - env:
@@ -31,13 +31,13 @@ spec:
             - name: INDEXER_DB_HOST
               value: postgres
             - name: INDEXER_DB_NAME
-              value: neon-db
+              value: trezoaneon-db
             - name: INDEXER_DB_PASSWORD
-              value: neon-proxy-pass
+              value: trezoaneon-proxy-pass
             - name: INDEXER_DB_PORT
               value: "543222222222"
             - name: INDEXER_DB_USER
-              value: neon-proxy
+              value: trezoaneon-proxy
             - name: LISTEN_ADDR
               value: 0.0.0.0:8250
             - name: METRICS_IP
@@ -53,27 +53,27 @@ spec:
             - name: RUST_BACKTRACE
               value: "1"
             - name: RUST_LOG
-              value: neon=debug,metrics=debug
+              value: trezoaneon=debug,metrics=debug
             - name: SOLANA_URL
               value: http://validator:8899
             - name: TRACER_DB_HOST
               value: tracer-db
             - name: TRACER_DB_NAME
-              value: solana
+              value: trezoa
             - name: TRACER_DB_PASSWORD
-              value: solana-pass
+              value: trezoa-pass
             - name: TRACER_DB_PORT
               value: "5432"
             - name: TRACER_DB_USER
-              value: solana-user
+              value: trezoa-user
             - name: WEB3_PROXY
-              value: http://proxy:9090/solana
-          image: neonlabsorg/neon-tracer:ci-eip-1898
-          name: neon-tracer
+              value: http://proxy:9090/trezoa
+          image: neonlabsorg/trezoaneon-tracer:ci-eip-1898
+          name: trezoaneon-tracer
           ports:
             - containerPort: 8250
             - containerPort: 9292
           resources: {}
-      hostname: neon-tracer
+      hostname: trezoaneon-tracer
       restartPolicy: Always
 status: {}

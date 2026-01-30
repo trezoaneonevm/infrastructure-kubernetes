@@ -1,8 +1,8 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  namespace: neon-proxy
-  name: neon-indexer-indexer-metrics
+  namespace: trezoaneon-proxy
+  name: trezoaneon-proxy-indexer-metrics
   annotations:
     alb.ingress.kubernetes.io/scheme: internet-facing
     alb.ingress.kubernetes.io/target-type: ip
@@ -15,6 +15,6 @@ spec:
           pathType: Prefix
           backend:
             service:
-              name: indexer-svc
+              name: proxy-svc
               port:
                 number: 8888

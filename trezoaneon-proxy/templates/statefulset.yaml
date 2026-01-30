@@ -4,7 +4,7 @@ metadata:
   name: {{ .Release.Name }}
   namespace: {{ .Release.Namespace }}
   labels:
-    {{- include "neon-proxy.labels" . | nindent 4 }}
+    {{- include "trezoaneon-proxy.labels" . | nindent 4 }}
     {{- with .Values.labels }}
       {{- toYaml . | nindent 4 }}
     {{- end }}
@@ -18,7 +18,7 @@ spec:
   replicas: {{ .Values.proxyCount }}
   selector:
     matchLabels:
-      {{- include "neon-proxy.selectorLabels" . | nindent 6 }}
+      {{- include "trezoaneon-proxy.selectorLabels" . | nindent 6 }}
   template:
     metadata:
       annotations:
@@ -26,26 +26,26 @@ spec:
         checksum/secret: {{ include (print $.Template.BasePath "/proxy-config.yaml") . | sha256sum }}  
         vault.hashicorp.com/agent-inject: "true"
         vault.hashicorp.com/agent-inject-status: "update"
-        vault.hashicorp.com/role: "neon-proxy"
+        vault.hashicorp.com/role: "trezoaneon-proxy"
         {{- if eq .Values.ENABLE_SEND_TX_API "YES" }} 
-        vault.hashicorp.com/agent-inject-secret-operator-keys: "neon-proxy/data/proxy"
+        vault.hashicorp.com/agent-inject-secret-operator-keys: "trezoaneon-proxy/data/proxy"
         vault.hashicorp.com/agent-inject-template-operator-keys: |
-          {{`{{- with secret "neon-proxy/data/proxy" -}}
+          {{`{{- with secret "trezoaneon-proxy/data/proxy" -}}
             {{ range $k, $v := .Data.data }}
             {{ $k }}: {{ $v }}
             {{ end }}
           {{- end -}}`}}
         {{- end }}
-        vault.hashicorp.com/agent-inject-secret-proxy-env: "neon-proxy/data/proxy_env"
+        vault.hashicorp.com/agent-inject-secret-proxy-env: "trezoaneon-proxy/data/proxy_env"
         vault.hashicorp.com/agent-inject-template-proxy-env: |
-          {{`{{- with secret "neon-proxy/data/proxy_env" -}}
+          {{`{{- with secret "trezoaneon-proxy/data/proxy_env" -}}
             {{ range $k, $v := .Data.data }}
             export  {{ $k }}={{ $v }}
             {{ end }}
           {{- end }}`}}          
       labels:
-        application-pod: neon-proxy
-        {{- include "neon-proxy.selectorLabels" . | nindent 8 }}
+        application-pod: trezoaneon-proxy
+        {{- include "trezoaneon-proxy.selectorLabels" . | nindent 8 }}
         {{- with .Values.podLabels }}
         {{- toYaml . | nindent 8 }}
         {{- end }}
@@ -60,7 +60,7 @@ spec:
                 - key: "app.kubernetes.io/name"
                   operator: In
                   values:
-                  - neon-proxy
+                  - trezoaneon-proxy
             topologyKey: "kubernetes.io/hostname"
       {{- end }}
       terminationGracePeriodSeconds: 120               
@@ -102,7 +102,7 @@ spec:
           lifecycle:
             postStart:
               exec:
-                command: ["/bin/sh", "-c", "/root/.config/solana/scripts/get_keys.sh"]
+                command: ["/bin/sh", "-c", "/root/.config/trezoa/scripts/get_keys.sh"]
             preStop:
               exec:
                 command:

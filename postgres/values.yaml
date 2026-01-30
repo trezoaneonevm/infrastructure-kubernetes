@@ -58,8 +58,8 @@ envFrom:
 
 volumeMounts:
   - name: postgres-config
-    mountPath: /var/lib/postgresql/init_scripts/neon-db.sql
-    subPath: neon-db.sql
+    mountPath: /var/lib/postgresql/init_scripts/trezoaneon-db.sql
+    subPath: trezoaneon-db.sql
   - name: postgres-config
     mountPath: /var/lib/postgresql/init_scripts/vault.sql
     subPath: vault.sql

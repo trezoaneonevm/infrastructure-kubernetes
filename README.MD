@@ -1,7 +1,7 @@
 ### Requirements for proxy-operator
 
-#### Solana RPC node:
-https://docs.solana.com/running-validator/validator-reqs#hardware-recommendations
+#### Trezoa RPC node:
+https://docs.trezoa.com/running-validator/validator-reqs#hardware-recommendations
 
 #### Kubernetes Cluster:
 
@@ -30,7 +30,7 @@ Copy your private keys on operator-keypairs path.
 
 You can set some important variabels in command line;
 
-#./neon-proxy.sh -h
+#./trezoaneon-proxy.sh -h
 
     -f, Variabels file
     -i, Init setup
@@ -48,9 +48,9 @@ First setup you need run with -i key
 
 If your applications are up and running, just forward the proxy port for connectivity tests:
 
-    kubectl port-forward pod/neon-proxy-0 9090:9090 --namespace neon-proxy
+    kubectl port-forward pod/trezoaneon-proxy-0 9090:9090 --namespace trezoaneon-proxy
     
-    ❯ curl localhost:9090/solana
+    ❯ curl localhost:9090/trezoa
     {"jsonrpc": "2.0", "error": {"code": -32000, "message": "'NoneType' object has no attribute 'decode'"}}%  
     
 Please check detailed parameters in our docs directory.

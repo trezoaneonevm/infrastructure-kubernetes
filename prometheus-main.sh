@@ -1,6 +1,6 @@
     helm upgrade --install prometheus prometheus-community/prometheus \
       -f monitoring/prometheus/values.yaml \
-      --namespace=neon-proxy \
+      --namespace=trezoaneon-proxy \
       --history-max 3 \
       --set server.persistentVolume.storageClass="gp2" \
       --set server.persistentVolume.size="500Gi" \

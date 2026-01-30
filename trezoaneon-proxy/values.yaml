@@ -25,7 +25,7 @@ resources:
 serviceAccount:
   create: true
   annotations: {}
-  name: "neon-proxy-sa"
+  name: "trezoaneon-proxy-sa"
 
 securityContext:
   seccompProfile:
@@ -77,7 +77,7 @@ volumes:
 
 volumeMounts: 
   - name: proxy-keys-script
-    mountPath: /root/.config/solana/scripts/get_keys.sh
+    mountPath: /root/.config/trezoa/scripts/get_keys.sh
     subPath: get_keys.sh
   - name: proxy-keys-script
     mountPath: /opt/proxy/run-proxy.sh

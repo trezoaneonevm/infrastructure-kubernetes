@@ -8,7 +8,7 @@ metadata:
   labels:
     io.kompose.service: tracer-db
   name: tracer-db
-  namespace: neon-proxy
+  namespace: trezoaneon-proxy
 spec:
   replicas: 1
   selector:
@@ -31,19 +31,19 @@ spec:
             - max_connections=1000
           env:
             - name: POSTGRES_DB
-              value: solana
+              value: trezoa
             - name: POSTGRES_PASSWORD
-              value: solana-pass
+              value: trezoa-pass
             - name: POSTGRES_USER
-              value: solana-user
-          image: neonlabsorg/neon-accountsdb:v1.13.4-neon-tracer
+              value: trezoa-user
+          image: neonlabsorg/trezoaneon-accountsdb:v1.13.4-trezoaneon-tracer
           livenessProbe:
             exec:
               command:
                 - sh
                 - -c
                 - |
-                  pg_isready -h localhost -p 5432 -U solana-user
+                  pg_isready -h localhost -p 5432 -U trezoa-user
             failureThreshold: 10
             periodSeconds: 5
             timeoutSeconds: 10

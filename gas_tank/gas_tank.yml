@@ -6,13 +6,13 @@ services:
       image: neonlabsorg/proxy:${REVISION}
       environment:
         # Database connection is the same with Proxy/Indexer 
-        POSTGRES_DB: neon-db         
-        POSTGRES_USER: neon-proxy
-        POSTGRES_PASSWORD: neon-proxy-pass
+        POSTGRES_DB: trezoaneon-db         
+        POSTGRES_USER: trezoaneon-proxy
+        POSTGRES_PASSWORD: trezoaneon-proxy-pass
         POSTGRES_HOST: postgres
         
-        # Address of Solana node
-        SOLANA_URL: http://solana:8899
+        # Address of Trezoa node
+        SOLANA_URL: http://trezoa:8899
         
         # Start slot is the same as for Indexer
         START_SLOT: CONTINUE

@@ -6,9 +6,9 @@ metadata:
     kompose.version: 1.27.0 (HEAD)
   creationTimestamp: null
   labels:
-    io.kompose.service: neon-tracer
-  name: neon-tracer
-  namespace: neon-proxy
+    io.kompose.service: trezoaneon-tracer
+  name: trezoaneon-tracer
+  namespace: trezoaneon-proxy
 spec:
   ports:
     - name: "8250"
@@ -18,6 +18,6 @@ spec:
       port: 9292
       targetPort: 9292
   selector:
-    io.kompose.service: neon-tracer
+    io.kompose.service: trezoaneon-tracer
 status:
   loadBalancer: {}

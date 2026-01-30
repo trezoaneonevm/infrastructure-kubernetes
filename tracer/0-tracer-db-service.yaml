@@ -8,7 +8,7 @@ metadata:
   labels:
     io.kompose.service: tracer-db
   name: tracer-db
-  namespace: neon-proxy
+  namespace: trezoaneon-proxy
 spec:
   ports:
     - name: "5432"

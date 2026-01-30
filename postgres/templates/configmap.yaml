@@ -6,5 +6,5 @@ metadata:
   labels:
     {{- include "postgres.labels" . | nindent 4 }}
 data:
-  neon-db.sql: {{ tpl (.Files.Get "files/neon-db.sql") . | quote }}
+  trezoaneon-db.sql: {{ tpl (.Files.Get "files/trezoaneon-db.sql") . | quote }}
   vault.sql: {{ tpl (.Files.Get "files/vault.sql") . | quote }}

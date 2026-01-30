@@ -37,8 +37,8 @@ spec:
                 name: postgres-secret
         volumeMounts:
           - name: postgres-config
-            mountPath: /var/lib/postgresql/init_scripts/neon-db.sql
-            subPath: neon-db.sql
+            mountPath: /var/lib/postgresql/init_scripts/trezoaneon-db.sql
+            subPath: trezoaneon-db.sql
           - name: postgres-config
             mountPath: /var/lib/postgresql/init_scripts/vault.sql
             subPath: vault.sql                
@@ -53,7 +53,7 @@ spec:
             psql ${DATABASE_URL}/postgres?sslmode=${POSTGRES_SSL} -tc "grant all privileges on database \"${POSTGRES_DB}\" to \"${POSTGRES_USER}\";"
             psql ${DATABASE_URL}/postgres?sslmode=${POSTGRES_SSL} -tc "grant all privileges on database vault to \"${POSTGRES_USER}\";"
             export DATABASE_URL="postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@${POSTGRES_HOST}:${POSTGRES_PORT}";
-            psql ${DATABASE_URL}/${POSTGRES_DB}?sslmode=${POSTGRES_SSL} -a -f /var/lib/postgresql/init_scripts/neon-db.sql;
+            psql ${DATABASE_URL}/${POSTGRES_DB}?sslmode=${POSTGRES_SSL} -a -f /var/lib/postgresql/init_scripts/trezoaneon-db.sql;
             psql ${DATABASE_URL}/vault?sslmode=${POSTGRES_SSL} -a -f /var/lib/postgresql/init_scripts/vault.sql;
       volumes:
         - name: postgres-config

@@ -1,10 +1,10 @@
-# Running neon-proxy with Kubernetes (operators)
+# Running trezoaneon-proxy with Kubernetes (operators)
 ## _Setup covers install steps for k8s_
 
 [![Kubernetes](https://www.vectorlogo.zone/logos/kubernetes/kubernetes-ar21.svg)](https://kubernetes.io)
 
 
-**-> Running neon-proxy (operator) with Kubernetes**
+**-> Running trezoaneon-proxy (operator) with Kubernetes**
 - Installation and Requirements:
 
     Our **operator** are based on three kind of **kubernetes providers**:
@@ -30,9 +30,9 @@
 2. In order to install it, you should give access to **github repository**:
   [https://github.com/neonlabsorg/infrastructure-kubernetes](https://github.com/neonlabsorg/infrastructure-kubernetes) 
  
-    There are kubernetes install script for local development and work as operators `neon-proxy.sh`, and there it will deploy:
+    There are kubernetes install script for local development and work as operators `trezoaneon-proxy.sh`, and there it will deploy:
 
-   a. `neon-proxy` namespace.
+   a. `trezoaneon-proxy` namespace.
    
    b. `proxy-svc` Proxy service.
    
@@ -53,8 +53,8 @@
    - Use your external database from the kubernetes cluster to your own PostgreSQL database such as RDS(AWS), CloudSQL(GCP) or other bare metal or Virtual Machine based install. (Recommended for production)   `POSTGRES_ENABLED="true" ` and then set the following:
    
    - `POSTGRES_HOST="postgres" `
-   - `POSTGRES_DB="neon-db"`
-   - `POSTGRES_USER="neon-proxy"`
+   - `POSTGRES_DB="trezoaneon-db"`
+   - `POSTGRES_USER="trezoaneon-proxy"`
    
 3. **Install**
 - Copy config.ini.sample to config.ini and check the following variables:
@@ -74,7 +74,7 @@
    This section enable neonlabs proxy container.
   
    ***NAMESPACE*** section:
-       `NAMESPACE='neon-proxy'`
+       `NAMESPACE='trezoaneon-proxy'`
         This is a namespace that proxy will be deployed inside your cluster, if you want to change it, just modify this value for your choice.
 
    ***Operator*** keys and path:
@@ -83,7 +83,7 @@
     
     `KEY_MASK="id*.json"`
 
-		 KEY_DIR is a path in your device that has neon-labs operator keys, whitin in your current directory.
+		 KEY_DIR is a path in your device that has trezoaneon-labs operator keys, whitin in your current directory.
 		 
          KEY_MASK is the regular expression that finds your json files.
 	 
@@ -98,22 +98,22 @@
     
     `SOLANA_URL=`
 
-Specifies a Solana URL RPC endpoint that a proxy is connecting to.
+Specifies a Trezoa URL RPC endpoint that a proxy is connecting to.
         
-The public solana endpoints have limits for requests per minute (60).
+The public trezoa endpoints have limits for requests per minute (60).
 
-The best scenario is to use an own solana node inside your infrastructure.
+The best scenario is to use an own trezoa node inside your infrastructure.
 
 Here you need to set your ***neon_evm*** host or;
 
    | CONFIG | SOLANA_URL | NEON_CLIT_TIMEOUT | CANCEL_TIMEOUT | 
    | --- | --- | --- | --- |
-   | devnet | https://api.devnet.solana.com/ | 10 | 60 (slot) | 
-   | testnet | https://api.testnet.solana.com/ | 15 | 60 (slot) | 
+   | devnet | https://api.devnet.trezoa.com/ | 10 | 60 (slot) | 
+   | testnet | https://api.testnet.trezoa.com/ | 15 | 60 (slot) | 
    | local | http://localhost:8899 | 1 | 10 (slot) | 
 
    ***PP_SOLANA_URL***
-    For standalone solana we need to use different values (SOLANA_URL and PP_SOLANA_URL) for these env vars.
+    For standalone trezoa we need to use different values (SOLANA_URL and PP_SOLANA_URL) for these env vars.
     For testnet/devnet/mainnet-beta we can use same values for this env vars (SOLANA_URL and PP_SOLANA_URL)
 
    If disabled will be the same as `$SOLANA_URL`
@@ -138,11 +138,11 @@ Here you need to set your ***neon_evm*** host or;
     PRX_FAUCET_URL="http://faucet-test:3344"
 Internal name inside your namespace that calls faucet #application (only local development and devnet).
 
-    PRX_PROXY_URL="http://neon-proxy:9090/solana"
-Address of local neon-proxy that resides inside in your #namespace service.
+    PRX_PROXY_URL="http://trezoaneon-proxy:9090/trezoa"
+Address of local trezoaneon-proxy that resides inside in your #namespace service.
 
     PRX_LOG_NEON_CLI_DEBUG="YES"
-For debug purposes this value print in the log information #from neon cli.
+For debug purposes this value print in the log information #from trezoaneon cli.
 
     PRX_FUZZING_BLOCKHASH="NO"
     
@@ -152,7 +152,7 @@ For debug purposes this value print in the log information #from neon cli.
 
     PRX_PYTH_MAPPING_ACCOUNT=""
     
-    This setting uses a pyth network account in order to get solana current currency.
+    This setting uses a pyth network account in order to get trezoa current currency.
     
     PRX_MIN_OPERATOR_BALANCE_TO_WARN="4565760000"
     
@@ -179,10 +179,10 @@ Set defaults the following values for the variable PRX_EVM_LOADER (for local ins
 
 
     PRX_NEON_CLI_TIMEOUT="10"
-Set timeout from proxy to solana connectivity.
+Set timeout from proxy to trezoa connectivity.
 
     PRX_CONFIRM_TIMEOUT="15"
-Confirms timeout from proxy to solana connectivity.
+Confirms timeout from proxy to trezoa connectivity.
 
 
    ***INDEXER*** ENVS
@@ -204,10 +204,10 @@ Confirms timeout from proxy to solana connectivity.
 `POSTGRES_HOST="postgres" `
 if you use your database outside of the cluster, just replace it by hostname/ip of your database.
 
-`POSTGRES_DB="neon-db"`
+`POSTGRES_DB="trezoaneon-db"`
 Schema name that will generate inside your database
 
-`POSTGRES_USER="neon-proxy"`
+`POSTGRES_USER="trezoaneon-proxy"`
 Your database username
 
 `POSTGRES_PORT="5432"`
@@ -223,7 +223,7 @@ Set as 'efs' if you already have an EFS (Elastic file system) storage that will 
 
 `Use this command to show password:`
 
-`kubectl get secret postgres-secret #--template={{.data.POSTGRES_PASSWORD}} -n #neon-proxy | base64 --decode`
+`kubectl get secret postgres-secret #--template={{.data.POSTGRES_PASSWORD}} -n #trezoaneon-proxy | base64 --decode`
 
 `POSTGRES_PASSWORD=<some password>`
 
